@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>YankReact Options</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f0f1a;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 480px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 32px;
+    }
+
+    .field {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #bbb;
+    }
+
+    .hotkey-input {
+      width: 100%;
+      padding: 10px 14px;
+      background: #1a1a2e;
+      border: 1px solid #333;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .hotkey-input:focus {
+      border-color: #5865f2;
+    }
+
+    .hotkey-input.recording {
+      border-color: #f59e0b;
+      background: #1a1a28;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #1a1a2e;
+    }
+
+    .toggle-label {
+      font-size: 14px;
+    }
+
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #333;
+      border-radius: 24px;
+      transition: background 0.2s;
+    }
+
+    .toggle .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    .toggle input:checked + .slider {
+      background: #5865f2;
+    }
+
+    .toggle input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .saved {
+      margin-top: 24px;
+      font-size: 13px;
+      color: #5865f2;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .saved.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>YankReact</h1>
+    <p class="subtitle">Configure how component context is captured and copied.</p>
+
+    <div class="field">
+      <label>Hotkey</label>
+      <input type="text" id="hotkey-display" class="hotkey-input" readonly
+             placeholder="Click to record hotkey...">
+    </div>
+
+    <div class="toggle-row">
+      <span class="toggle-label">Include props</span>
+      <label class="toggle">
+        <input type="checkbox" id="includeProps" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="toggle-row">
+      <span class="toggle-label">Include component tree</span>
+      <label class="toggle">
+        <input type="checkbox" id="includeTree" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="toggle-row">
+      <span class="toggle-label">Show toast notification</span>
+      <label class="toggle">
+        <input type="checkbox" id="showToast" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="saved" id="saved">Settings saved</div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
